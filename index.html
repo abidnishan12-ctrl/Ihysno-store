@@ -225,6 +225,12 @@ textarea.t{min-height:84px;resize:vertical}
 .nx{background:var(--mint2);border-radius:6px;padding:14px;margin:16px 0;text-align:left}.nx ol{padding-left:20px;margin-top:6px}.nx li{margin:5px 0}
 .note{font-size:13px;color:var(--mut);margin-top:12px;text-align:center}
 .emp{text-align:center;padding:30px 0}.emp svg{width:64px;height:64px;color:var(--br2);animation:flt 4s ease-in-out infinite}
+.th{display:flex;gap:8px;margin:0 0 14px;overflow-x:auto;justify-content:center}
+.tn{width:56px;height:70px;border:2px solid transparent;border-radius:3px;overflow:hidden;flex:none;opacity:.65;transition:.25s}.tn.on{border-color:var(--br2);opacity:1;transform:translateY(-3px)}.tn img{width:100%;height:100%;object-fit:cover}
+.gm{margin-bottom:8px!important;touch-action:pan-y}.gm img{cursor:zoom-in;transition:opacity .25s}
+.cimg{display:block;width:100%;border-radius:4px;margin:8px 0;cursor:zoom-in}
+.agal{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.agal div{width:92px;text-align:center}.agal img{width:92px;height:116px;object-fit:cover;border-radius:3px;display:block;margin-bottom:6px}.agal .btn{padding:0 8px;width:100%}
+.lbx{position:fixed;inset:0;z-index:70;background:rgba(20,10,5,.94);display:none;place-items:center;padding:12px;cursor:zoom-out}.lbx.on{display:grid;animation:fade .3s}.lbx img{max-width:100%;max-height:100%;object-fit:contain;animation:pop .4s}
 @media(hover:hover){.card:hover{transform:translateY(-6px)}.card:hover .im img{transform:scale(1.08)}.fcat:hover,.ft:hover{transform:translateY(-6px)}}
 @media(min-width:720px){body{padding-bottom:0}.tbar{display:none}.fab{display:grid}.grid{grid-template-columns:repeat(4,1fr);gap:34px 18px}.hero{min-height:580px}.hero h1{font-size:68px}.bns{grid-template-columns:repeat(3,1fr)}.bn{min-height:300px}.fcs{justify-content:center}.fcat{flex:0 0 190px}.ft{flex-basis:230px}#toast{bottom:24px}.bar{bottom:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1}#splash{display:none}}
@@ -233,7 +239,7 @@ textarea.t{min-height:84px;resize:vertical}
 <body>
 <div id="splash"><b>IHYSNO</b></div>
 <div id="top"></div><main id="main"></main><div id="adm" class="v"></div><footer id="foot"></footer><div id="tb"></div>
-<div class="ov" data-a="close"></div><aside class="dr" id="dr" aria-label="Menu"></aside><div class="sh" id="sh" role="dialog" aria-modal="true"></div><div id="toast" role="status"></div>
+<div class="ov" data-a="close"></div><aside class="dr" id="dr" aria-label="Menu"></aside><div class="sh" id="sh" role="dialog" aria-modal="true"></div><div id="toast" role="status"></div><div class="lbx" id="lbx" data-a="unzoom"></div>
 <script type="module">
 /* ================= 1. YOUR FIREBASE SETTINGS (paste yours here) ================= */
 const FB={apiKey:"AIzaSyA167ZeqOpMmG3IPpSFJ0kW46TEGmp4JI4",authDomain:"ihysno-store.firebaseapp.com",projectId:"ihysno-store",storageBucket:"ihysno-store.firebasestorage.app",messagingSenderId:"141355058203",appId:"1:141355058203:web:56a1c489354253fc4e64be"};
@@ -269,7 +275,11 @@ const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEac
 const reveal=()=>$$(".rv:not(.in)").forEach(e=>io?io.observe(e):e.classList.add("in"));
 const shake=el=>{if(!el)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")};
 const tbl=t=>{const r=String(t||"").split("\n").map(x=>x.split(",").map(c=>c.trim())).filter(x=>x.join(""));if(r.length<2)return"";return `<table><tr>${r[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${r.slice(1).map(x=>`<tr>${x.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`};
-const chartOf=p=>tbl(p.chart)||tbl(s().chart);
+const pimgs=p=>Array.isArray(p.imgs)&&p.imgs.length?p.imgs:(p.img?[p.img]:[]);
+const chartOf=p=>{const own=(p.chartImg?`<img class="cimg" src="${esc(p.chartImg)}" alt="Size chart" data-a="zoom"><p class="mut" style="font-size:12px">Tap the picture to zoom.</p>`:"")+tbl(p.chart);return own||tbl(s().chart)};
+let gi=0;
+const gal=p=>{const a=pimgs(p);gi=0;if(!a.length)return pic(p,"big");return `<div class="im big gm" id="gm" style="background:#F4EEE8"><img id="gmi" src="${esc(a[0])}" alt="${esc(p.name)}" data-a="zoom">${p.stock?"":'<span class="tag">Out of stock</span>'}</div>${a.length>1?`<div class="th">${a.map((u,i)=>`<button class="tn${i?"":" on"}" data-gi="${i}" aria-label="Photo ${i+1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>`:""}`};
+function showG(i){const a=pimgs(cur),im=$("#gmi");if(!im||a.length<2)return;gi=(i+a.length)%a.length;im.style.opacity=0;setTimeout(()=>{im.src=a[gi];im.style.opacity=1},150);$$(".tn").forEach((e,k)=>e.classList.toggle("on",k==gi))}
 const stk=p=>p.stock?'<span class="st ok">In stock</span>':'<span class="st no">Out of stock</span>';
 const pic=(p,c)=>`<div class="im ${c||""}" style="background:linear-gradient(160deg,${TN[(parseInt(p.id,10)||0)%6]},#F4EEE8)">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:'<span class="wm">IHYSNO</span>'}${p.stock?"":'<span class="tag">Out of stock</span>'}</div>`;
 const card=(p,i)=>{const o=p.old>p.price?Math.round(100-p.price/p.old*100):0;return `<button class="card rv" style="--d:${(i%8)*70}ms" data-p="${esc(p.id)}">${pic(p)}${o?`<span class="off">-${o}%</span>`:""}<h3>${esc(p.name)}</h3><p class="pr">${o?`<s>${m(p.old)}</s>`:""}<b>${m(p.price)}</b></p>${stk(p)}</button>`};
@@ -331,7 +341,7 @@ const szb=()=>szl(cur).map(z=>`<button class="pill${z==sel?" on":""}" data-s="${
 let qn=1;
 function prod(id){
   cur=find(id);if(!cur)return;const p=cur,o=p.old>p.price,x=s();sel=szl(p).length==1?szl(p)[0]:"";qn=1;
-  sheet(`${xb}${pic(p,"big")}
+  sheet(`${xb}${gal(p)}
   <div class="pi"><h2>${esc(p.name)}</h2><p class="p2">${o?`<s class="mut">${m(p.old)}</s> `:""}${m(p.price)}${o?` <span class="off2">Save ${m(p.old-p.price)}</span>`:""}</p>${stk(p)}<p class="ds">${esc(p.desc)}</p></div>
   <p class="lb">Select size</p><div class="szs" id="szs">${szb()}</div><p class="er" id="er" role="alert"></p>
   <details class="sc"><summary>Size chart</summary>${chartOf(p)||'<p class="mut">No size chart added yet.</p>'}</details>
@@ -406,6 +416,27 @@ async function put(c,i,d){
   catch(e){toast("Could not save. Check your Firestore rules and admin login.")}
 }
 const shrink=(f,max,q)=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",q))};i.onerror=no;i.src=r.result};r.onerror=no;r.readAsDataURL(f)});
+const fits=o=>JSON.stringify(o).length<950000;
+async function addPhotos(id,files){
+  const p=S.fp.find(x=>x.id==id);if(!p)return toast("Add or load the product first.");
+  let a=[...pimgs(p)];
+  for(const f of files){
+    if(a.length>=4){toast("Maximum 4 photos.");break}
+    try{const u=await shrink(f,800,.7),n=[...a,u];if(!fits({...p,imgs:n,img:n[0]})){toast("The photos are too large together. Remove one or use smaller photos.");break}a=n}
+    catch(e){toast("That photo could not be read.");break}
+  }
+  await put("products",id,{imgs:a,img:a[0]||""});admin();
+}
+async function addLink(id,u){
+  const p=S.fp.find(x=>x.id==id);if(!p||!/^https?:\/\//.test(u))return toast("Paste a link that starts with https://");
+  const a=pimgs(p);if(a.length>=4)return toast("Maximum 4 photos.");
+  await put("products",id,{imgs:[...a,u],img:a[0]||u});admin();
+}
+async function setChart(id,f){
+  const p=S.fp.find(x=>x.id==id);if(!p)return;
+  try{const u=await shrink(f,1100,.8);if(!fits({...p,chartImg:u})){toast("The chart picture is too large with the other photos. Use a smaller picture or remove a photo.");return}await put("products",id,{chartImg:u});admin();toast("Chart picture saved")}
+  catch(e){toast("That picture could not be read.")}
+}
 async function upload(t){
   const f=t.files[0],d=t.dataset;if(!f)return;
   try{const u=await shrink(f,+d.max||900,.75);if(u.length>800000)throw 0;if(d.feed){await F.addDoc(F.collection(db,"feed"),{src:u,ts:Date.now()})}else await put(d.c,d.i,{[d.f]:u});toast("Photo saved")}
@@ -416,7 +447,8 @@ const fe=(c,i,k,label,val,type,opts)=>{const a=`data-c="${c}" data-i="${i}" data
 const up=(c,i,k,label,max)=>`<label class="fld">${label}<input class="t" type="file" accept="image/*" data-up="1" data-c="${c}" data-i="${i}" data-f="${k}" data-max="${max||900}"></label>`;
 const SF=[["name","Brand name"],["sub","Text under the logo"],["title","Browser tab title"],["announce","Scrolling top bar text"],["hero1","Hero headline"],["hero2","Hero text","t"],["feedTitle","Feed heading"],["feedText","Feed text"],["brandTitle","Brand section heading"],["brandText","Brand section text","t"],["followText","Follow us text"],["wa","WhatsApp number with country code (880…)"],["phone","Call number"],["email","Contact email (optional)"],["addr","Shop address (optional)"],["bk","bKash number"],["ig","Instagram link"],["fb","Facebook link"],["tt","TikTok link"],["dctg","Delivery charge inside Chittagong (৳)","n"],["dout","Delivery charge elsewhere (৳)","n"],["payMode","Advance payment","sel",[["cod","Delivery charge in advance, product price on delivery"],["full","Full order total in advance"]]],["returns","Return and exchange policy","t"],["privacy","Privacy policy","t"]];
 const STS=["Pending","Confirmed","Shipped","Delivered","Cancelled"];
-function admin(){
+function admin(){const op=new Set($$("#adm details[open]").map(e=>e.dataset.k)),y=window.scrollY;admin0();$$("#adm details").forEach(e=>{if(op.has(e.dataset.k))e.open=true});window.scrollTo(0,y)}
+function admin0(){
   if(!adm){$("#adm").innerHTML="";return}
   const pend=S.orders.filter(o=>o.status=="Pending").length,T=[["orders","Orders"+(pend?" ("+pend+")":"")],["products","Products"],["home","Home page"],["info","Shop info"],["chart","Default size chart"]];
   let b="";
@@ -427,11 +459,13 @@ function admin(){
    <p>Subtotal ${m(o.subtotal)}, delivery ${m(o.delivery)} (${o.zone=="ctg"?"inside":"outside"} Chittagong)<br><b>Total ${m(o.total)}</b><br>Paid in advance: ${m(o.payNow)}, due on delivery: ${m(o.due)}</p>
    <p>bKash Transaction ID: <b>${esc(o.trx)}</b>${o.payFrom?`, paid from ${esc(o.payFrom)}`:""}${o.note?`<br>Note: ${esc(o.note)}`:""}<br><span class="mut">Check this ID in your bKash app before you confirm.</span></p>
    <p style="margin-top:10px"><a class="btn sm" href="https://wa.me/${waNum(o.phone)}" target="_blank" rel="noopener">Message customer</a> <button class="btn o sm" data-delo="${esc(o.id)}">Delete order</button></p></div>`}).join(""):'<p class="mut">No orders yet. New orders appear here with a sound alert while this page is open.</p>';
-  if(tab=="products")b=(S.fp.length?"":`<p class="mut">These are sample products. Add your own, or load the samples so you can edit them.</p><p><button class="btn o sm" data-a="seed">Load sample products to edit</button></p>`)+S.fp.map(p=>`<details class="pd"><summary>${esc(p.name)} <span class="mut">${m(p.price)}${p.stock?"":", out of stock"}</span></summary>
+  if(tab=="products")b=(S.fp.length?"":`<p class="mut">These are sample products. Add your own, or load the samples so you can edit them.</p><p><button class="btn o sm" data-a="seed">Load sample products to edit</button></p>`)+S.fp.map(p=>`<details class="pd" data-k="${esc(p.id)}"><summary>${esc(p.name)} <span class="mut">${m(p.price)}${p.stock?"":", out of stock"}</span></summary>
    ${fe("products",p.id,"name","Product name",p.name)}${fe("products",p.id,"cat","Category",p.cat)}${fe("products",p.id,"price","Price (৳)",p.price,"n")}${fe("products",p.id,"old","Original price before discount (৳), 0 for none",p.old,"n")}${fe("products",p.id,"sizes","Sizes, separated by commas (or Free size)",p.sizes)}${fe("products",p.id,"desc","Description",p.desc,"t")}
-   ${fe("products",p.id,"chart","Size chart for this product (first line = column titles, then one row per line, separated by commas). Leave empty to use the default chart.",p.chart,"t")}
+   ${fe("products",p.id,"chart","Size chart as text (optional). First line = column titles, then one row per line, values separated by commas.",p.chart,"t")}
    <label class="chk"><input type="checkbox" data-c="products" data-i="${esc(p.id)}" data-f="stock" ${p.stock?"checked":""}> In stock</label><label class="chk"><input type="checkbox" data-c="products" data-i="${esc(p.id)}" data-f="best" ${p.best?"checked":""}> Show in Best Selling</label>
-   ${up("products",esc(p.id),"img","Photo")}${p.img?'<p class="mut">Photo added.</p>':""}${fe("products",p.id,"img","Or photo link",p.img&&p.img.startsWith("data:")?"":p.img)}
+   <p class="lb">Product photos (up to 4)</p><div class="agal">${pimgs(p).map((u,i)=>`<div><img src="${esc(u)}" alt=""><button class="btn o sm" data-rmi="${esc(p.id)}:${i}">Remove</button></div>`).join("")||'<p class="mut">No photos yet.</p>'}</div>
+   ${pimgs(p).length<4?`<label class="fld">Add photos (you can select several)<input class="t" type="file" accept="image/*" multiple data-gal="${esc(p.id)}"></label><label class="fld">Or add a photo link<input class="t" data-gl="${esc(p.id)}" placeholder="https://..."></label>`:'<p class="mut">4 photos added (maximum).</p>'}
+   <p class="lb">Size chart picture</p>${p.chartImg?`<img class="cimg" src="${esc(p.chartImg)}" alt=""><p><button class="btn o sm" data-rmc="${esc(p.id)}">Remove chart picture</button></p>`:'<p class="mut">No chart picture yet.</p>'}<label class="fld">${p.chartImg?"Replace":"Add"} size chart picture<input class="t" type="file" accept="image/*" data-cimg="${esc(p.id)}"></label>
    <p><button class="btn o sm" data-del="${esc(p.id)}" style="margin:14px 0">Delete product</button></p></details>`).join("")+`<button class="btn" data-a="addp">Add product</button>`;
   if(tab=="home")b=up("settings","site","heroImg","Hero banner photo",1400)+(s().heroImg?'<p><button class="btn o sm" data-a="noHero">Remove hero photo</button></p>':"")+[1,2,3].map(n=>`<div class="pd" style="padding-bottom:14px"><p class="lb">Collection banner ${n}</p>${fe("settings","site","b"+n+"t","Title",s()["b"+n+"t"])}${fe("settings","site","b"+n+"c","Opens category",s()["b"+n+"c"])}${up("settings","site","b"+n+"i","Photo",800)}</div>`).join("")+`<p class="lb">Feed photos</p>`+(S.feed.length?S.feed.map(f=>`<div class="rw"><img src="${esc(f.src)}" alt="" style="height:60px;border-radius:2px"><button class="btn o sm" data-delf="${esc(f.id)}">Remove</button></div>`).join(""):'<p class="mut">No photos yet. Sample tiles are shown.</p>')+`<label class="fld">Add feed photo<input class="t" type="file" accept="image/*" data-up="1" data-feed="1" data-max="600"></label>`;
   if(tab=="info")b=SF.map(f=>fe("settings","site",f[0],f[1],s()[f[0]],f[2],f[3])).join("");
@@ -442,7 +476,7 @@ function admin(){
 }
 /* ---------- events ---------- */
 document.addEventListener("click",async e=>{
-  const t=e.target.closest("[data-p],[data-sc],[data-ct],[data-more],[data-s],[data-a],[data-q],[data-tab],[data-del],[data-delo],[data-delf]");if(!t)return;
+  const t=e.target.closest("[data-p],[data-sc],[data-ct],[data-more],[data-s],[data-a],[data-q],[data-tab],[data-del],[data-delo],[data-delf],[data-gi],[data-rmi],[data-rmc]");if(!t)return;
   const d=t.dataset;
   const arm=(fn,label)=>{if(t.dataset.arm){fn()}else{t.dataset.arm=1;t.textContent="Tap again to delete";setTimeout(()=>{if(t.isConnected){delete t.dataset.arm;t.textContent=label}},3000)}};
   if(d.p)prod(d.p);
@@ -451,12 +485,17 @@ document.addEventListener("click",async e=>{
   else if(d.more){ST[d.more].s+=8;gridK(d.more)}
   else if(d.s){sel=d.s;$("#szs").innerHTML=szb();$("#er").textContent=""}
   else if(d.q){const i=cart[d.q];i.qty+=+d.d;if(i.qty<1)cart.splice(d.q,1);save();badge(0);cart.length?paint():openCart()}
+  else if(d.gi!==undefined)showG(+d.gi);
+  else if(d.rmi){const k=d.rmi.lastIndexOf(":"),id=d.rmi.slice(0,k),i=+d.rmi.slice(k+1),pr=S.fp.find(x=>x.id==id);if(pr){const a=pimgs(pr).filter((_,j)=>j!=i);await put("products",id,{imgs:a,img:a[0]||""});admin()}}
+  else if(d.rmc){await put("products",d.rmc,{chartImg:""});admin()}
   else if(d.tab){tab=d.tab;admin()}
   else if(d.del)arm(async()=>{try{await F.deleteDoc(F.doc(db,"products",d.del))}catch(x){toast("Could not delete.")}},"Delete product");
   else if(d.delo)arm(async()=>{try{await F.deleteDoc(F.doc(db,"orders",d.delo))}catch(x){toast("Could not delete.")}},"Delete order");
   else if(d.delf){try{await F.deleteDoc(F.doc(db,"feed",d.delf))}catch(x){toast("Could not remove.")}}
   else switch(d.a){
     case"close":closeAll();break;
+    case"zoom":$("#lbx").innerHTML=`<img src="${esc(t.src)}" alt="">`;$("#lbx").classList.add("on");break;
+    case"unzoom":$("#lbx").classList.remove("on");break;
     case"menu":document.body.classList.add("do");break;
     case"cart":openCart();break;
     case"add":add(false);break;
@@ -471,7 +510,7 @@ document.addEventListener("click",async e=>{
     case"signin":signin();break;
     case"logout":try{await A.signOut(au)}catch(x){}location.hash="home";break;
     case"reset":try{await A.sendPasswordResetEmail(au,ADMIN_EMAIL);toast("Password reset email sent to "+ADMIN_EMAIL)}catch(x){toast("Could not send the email.")}break;
-    case"addp":{const id="p"+Date.now();put("products",id,{name:"New product",cat:cats()[0]||"Abaya",price:0,old:0,best:false,stock:true,sizes:"S,M,L,XL",chart:"",img:"",desc:"",ts:Date.now()});break}
+    case"addp":{const id="p"+Date.now();put("products",id,{name:"New product",cat:cats()[0]||"Abaya",price:0,old:0,best:false,stock:true,sizes:"S,M,L,XL",chart:"",chartImg:"",imgs:[],img:"",desc:"",ts:Date.now()});break}
     case"seed":await Promise.all(DEF.products.map(({id,...r})=>put("products","p"+id,r)));break;
     case"noHero":put("settings","site",{heroImg:""});break;
   }
@@ -479,6 +518,9 @@ document.addEventListener("click",async e=>{
 document.addEventListener("change",e=>{
   const t=e.target,d=t.dataset;
   if(t.name=="z"){zone=t.value;paint()}
+  else if(d.gal){addPhotos(d.gal,[...t.files]);t.value=""}
+  else if(d.cimg){if(t.files[0])setChart(d.cimg,t.files[0]);t.value=""}
+  else if(d.gl){addLink(d.gl,t.value.trim());t.value=""}
   else if(d.up)upload(t);
   else if(d.f){const val=t.type=="checkbox"?t.checked:d.n?Number(t.value)||0:t.value;put(d.c,d.i,{[d.f]:val})}
 });
@@ -487,7 +529,10 @@ document.addEventListener("input",e=>{
   if(t.id=="sq"){const k=t.value.trim().toLowerCase();$("#sr").innerHTML=k?P().filter(p=>String(p.name).toLowerCase().includes(k)).map(card).join("")||'<p class="mut" style="grid-column:1/-1">No products match.</p>':"";reveal()}
   else if(["tx","nm","pn","ad","pf","nt"].includes(t.id)){const e2=$("#er");if(e2)e2.textContent="";prog()}
 });
-document.addEventListener("keydown",e=>{if(e.key=="Escape")closeAll();if(e.key=="Enter"&&e.target.id=="pw")signin()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){closeAll();$("#lbx").classList.remove("on")}if(e.key=="Enter"&&e.target.id=="pw")signin()});
+let tx0=0;
+document.addEventListener("touchstart",e=>{if(e.target.closest("#gm"))tx0=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",e=>{if(!cur||!e.target.closest("#gm"))return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>45)showG(gi+(dx<0?1:-1))},{passive:true});
 addEventListener("hashchange",route);
 /* ---------- Firebase ---------- */
 function ready(){loaded=true;render()}
