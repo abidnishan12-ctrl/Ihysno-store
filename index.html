@@ -199,6 +199,32 @@ textarea.t{min-height:84px;resize:vertical}
 .chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:500}.chk input{width:20px;height:20px}
 .bar{position:sticky;bottom:64px;background:var(--bg);border-top:1px solid var(--ln);padding:12px 0;margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sp{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pi{text-align:center;margin-bottom:6px}.pi h2{margin:6px 0 4px}.pi .st{justify-content:center}.ds{margin-top:8px;color:var(--mut)}
+.off2{background:var(--mint);color:#3A2216;font-size:12px;font-weight:700;padding:2px 8px;border-radius:2px;vertical-align:middle}
+.sc summary{list-style:none;display:flex;justify-content:space-between;align-items:center}.sc summary::-webkit-details-marker{display:none}.sc summary::after{content:"+";font-size:22px;transition:transform .3s}.sc[open] summary::after{transform:rotate(45deg)}.sc[open]>:not(summary){animation:up .4s both}
+.inf{display:grid;gap:10px;margin:6px 0 14px}.inf div{background:var(--mint2);border-radius:4px;padding:10px 12px;font-size:13px}.inf b{display:block;margin-bottom:2px}
+.qr{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px;font-weight:700}
+.prog{height:4px;background:var(--ln);border-radius:2px;overflow:hidden;margin:6px 0 4px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--br2));transition:width .5s}
+.cb{border:1px solid var(--ln);border-radius:6px;padding:14px;margin-top:14px;background:var(--sf)}
+.cb>h3{display:flex;align-items:center;gap:10px;font:700 15px var(--sans);margin-bottom:8px}
+.cb>h3 i{width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--onac);display:grid;place-items:center;font-style:normal;font-size:13px}
+.zs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zc{position:relative;display:block}.zc input{position:absolute;opacity:0}
+.zc span{display:block;border:2px solid var(--ln);border-radius:6px;padding:12px;transition:.25s}
+.zc em{display:block;font:700 20px var(--serif);font-style:normal;color:var(--ac)}
+.zc input:checked+span{border-color:var(--br2);background:var(--mint2);animation:pop .3s}
+.zc input:focus-visible+span{outline:2px solid var(--br2)}
+.bkc{background:linear-gradient(135deg,var(--hb),#6B4630);color:#fff;border-radius:6px;padding:16px}
+.bkc small{color:var(--mint);letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.bkc .amt{color:#fff;margin:2px 0 8px}
+.bkc .num{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.12);border-radius:4px;padding:8px 12px;font-weight:700;letter-spacing:.04em}
+.bkc .cp{color:#fff;border-color:rgba(255,255,255,.4)}
+.how{padding-left:20px;margin:12px 0 0;font-size:14px}.how li{margin:5px 0}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.due div{background:var(--mint2);border-radius:4px;padding:10px 12px}.due small{display:block;color:var(--mut)}.due b{font:700 20px var(--serif);color:var(--ac)}
+.chip{display:inline-block;background:var(--mint2);border-radius:2px;padding:0 8px;font-size:12px;margin:2px 0}
+.nx{background:var(--mint2);border-radius:6px;padding:14px;margin:16px 0;text-align:left}.nx ol{padding-left:20px;margin-top:6px}.nx li{margin:5px 0}
+.note{font-size:13px;color:var(--mut);margin-top:12px;text-align:center}
+.emp{text-align:center;padding:30px 0}.emp svg{width:64px;height:64px;color:var(--br2);animation:flt 4s ease-in-out infinite}
 @media(hover:hover){.card:hover{transform:translateY(-6px)}.card:hover .im img{transform:scale(1.08)}.fcat:hover,.ft:hover{transform:translateY(-6px)}}
 @media(min-width:720px){body{padding-bottom:0}.tbar{display:none}.fab{display:grid}.grid{grid-template-columns:repeat(4,1fr);gap:34px 18px}.hero{min-height:580px}.hero h1{font-size:68px}.bns{grid-template-columns:repeat(3,1fr)}.bn{min-height:300px}.fcs{justify-content:center}.fcat{flex:0 0 190px}.ft{flex-basis:230px}#toast{bottom:24px}.bar{bottom:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1}#splash{display:none}}
@@ -281,7 +307,6 @@ function render(){
  <div class="hd rv" style="margin-top:44px"><p class="eb">${esc(x.name)}</p><h2>Follow Us</h2><p class="mut">${esc(x.followText)}</p><div class="soc"><a href="${esc(x.fb)}" target="_blank" rel="noopener" aria-label="Facebook">${I.fb}</a><a href="${esc(x.ig)}" target="_blank" rel="noopener" aria-label="Instagram">${I.ig}</a><a href="${esc(x.tt)}" target="_blank" rel="noopener" aria-label="TikTok">${I.tt}</a></div></div></div></div>
 </section>
 <section class="v" id="v-shop"><div class="w"><div class="sec">${sect("s","All products","Everything")}</div></div></section>
-${pg("sizes","Size chart",`<p>Measurements are in inches. Lay a favourite garment flat, measure it, and choose the closest size. Every product page also shows its own size chart.</p>${tbl(x.chart)}`)}
 ${pg("delivery","Payment and delivery",`<p class="lb">How to order</p><ol><li>Choose a product, pick your size and add it to your cart.</li><li>Choose your delivery area: inside Chittagong ${m(x.dctg)}, everywhere else ${m(x.dout)}.</li><li>Pay ${x.payMode=="full"?"your order total":"the delivery charge"} in advance by bKash to <b>${esc(x.bk)}</b>.</li><li>Enter the bKash Transaction ID with your name, phone and address.</li><li>Tap Confirm order. We confirm it after checking your payment.</li></ol>${x.payMode=="full"?"":"<p>The product price is paid when your order is delivered.</p>"}`)}
 ${pg("contact","Contact us",row("https://wa.me/"+x.wa,"WhatsApp","+"+esc(x.wa),1)+row("tel:"+x.phone,"Call",esc(x.phone))+(x.email?row("mailto:"+x.email,"Email",esc(x.email)):"")+(x.addr?`<p class="rw"><b>Address</b><span class="mut">${esc(x.addr)}</span></p>`:""))}
 ${pg("social","Follow us",row(x.ig,"Instagram","@ihysno_",1)+row(x.fb,"Facebook",esc(x.name),1)+row(x.tt,"TikTok","@ihysno",1))}
@@ -292,7 +317,7 @@ ${pg("privacy","Privacy Policy",`<p>${esc(x.privacy)}</p>`)}`;
   let z=0;const it=(g,a,l,c)=>`<${g} class="${c||"dl"} it" style="--i:${z++}" ${a}>${l}</${g}>`;
   $("#dr").innerHTML=`<div class="dh"><button class="ib dx" data-a="close" aria-label="Close menu">${I.x}</button><i class="bl a"></i><b class="dw">${esc(x.name)}</b><small>${esc(x.sub)}</small></div>`
    +it("p","","Browse","eb")+it("a",'href="#home" data-a="close"',"Home")+it("button",'data-sc="All"',"Everything")+cats().map(c=>it("button",`data-sc="${esc(c)}"`,esc(c))).join("")
-   +it("p","","Information","eb")+[["sizes","Size chart"],["delivery","Payment and delivery"],["contact","Contact"],["social","Social accounts"],["returns","Return &amp; Exchange Policy"],["privacy","Privacy Policy"]].map(l=>it("a",`href="#${l[0]}" data-a="close"`,l[1])).join("")
+   +it("p","","Information","eb")+[["delivery","Payment and delivery"],["contact","Contact"],["social","Social accounts"],["returns","Return &amp; Exchange Policy"],["privacy","Privacy Policy"]].map(l=>it("a",`href="#${l[0]}" data-a="close"`,l[1])).join("")
    +it("button",'data-a="login"',"Admin login","dl dm");
   document.title=x.title;["n","b","s"].forEach(gridK);badge(0);reveal();route();
 }
@@ -303,57 +328,66 @@ function sheet(h){$("#sh").innerHTML=h;document.body.classList.remove("do");docu
 const closeAll=()=>document.body.classList.remove("so","do");
 const xb=`<button class="ib x" data-a="close" aria-label="Close">${I.x}</button>`;
 const szb=()=>szl(cur).map(z=>`<button class="pill${z==sel?" on":""}" data-s="${esc(z)}">${esc(z)}</button>`).join("");
+let qn=1;
 function prod(id){
-  cur=find(id);if(!cur)return;const p=cur,o=p.old>p.price;sel=szl(p).length==1?szl(p)[0]:"";
-  sheet(`${xb}${pic(p,"big")}<h2>${esc(p.name)}</h2><p class="p2">${o?`<s class="mut">${m(p.old)}</s> `:""}${m(p.price)}</p>${stk(p)}<p style="margin-top:8px">${esc(p.desc)}</p>
-  <p class="lb">Size</p><div class="szs" id="szs">${szb()}</div><p class="er" id="er" role="alert"></p>
-  <details><summary>Size chart</summary>${chartOf(p)}</details>
-  ${p.stock?`<div class="two"><button class="btn o" data-a="add">Add to cart</button><button class="btn" data-a="order">Order now</button></div>`:`<button class="btn wide" disabled>Out of stock</button>`}`);
+  cur=find(id);if(!cur)return;const p=cur,o=p.old>p.price,x=s();sel=szl(p).length==1?szl(p)[0]:"";qn=1;
+  sheet(`${xb}${pic(p,"big")}
+  <div class="pi"><h2>${esc(p.name)}</h2><p class="p2">${o?`<s class="mut">${m(p.old)}</s> `:""}${m(p.price)}${o?` <span class="off2">Save ${m(p.old-p.price)}</span>`:""}</p>${stk(p)}<p class="ds">${esc(p.desc)}</p></div>
+  <p class="lb">Select size</p><div class="szs" id="szs">${szb()}</div><p class="er" id="er" role="alert"></p>
+  <details class="sc"><summary>Size chart</summary>${chartOf(p)||'<p class="mut">No size chart added yet.</p>'}</details>
+  <div class="inf"><div><b>Delivery charge</b>${m(x.dctg)} inside Chittagong<br>${m(x.dout)} everywhere else</div><div><b>How to pay</b>${x.payMode=="full"?"Pay the full order total in advance with bKash.":"Pay the delivery charge in advance with bKash. The product price is paid on delivery."}</div></div>
+  ${p.stock?`<div class="qr"><span>Quantity</span><div class="qty"><button data-a="qm" aria-label="Less">−</button><span id="qn">1</span><button data-a="qp" aria-label="More">+</button></div></div><div class="two"><button class="btn o" data-a="add">Add to cart</button><button class="btn pulse" data-a="order">Order now</button></div>`:`<button class="btn wide" disabled>Out of stock</button>`}`);
 }
 function add(go){
   if(!sel){$("#er").textContent="Please choose a size first.";shake($("#szs"));return false}
-  const k=cart.find(i=>i.id==cur.id&&i.size==sel);k?k.qty++:cart.push({id:cur.id,size:sel,qty:1});save();badge(1);
+  const k=cart.find(i=>i.id==cur.id&&i.size==sel);k?k.qty+=qn:cart.push({id:cur.id,size:sel,qty:qn});save();badge(1);
   if(go)openCart();else{closeAll();toast("Added to cart")}
 }
 const tot=()=>cart.reduce((a,i)=>{const p=find(i.id);return a+(p?p.price*i.qty:0)},0);
 const dc=()=>zone=="ctg"?+s().dctg:+s().dout;
 function openCart(){
   const x=s();cart=cart.filter(i=>{const p=find(i.id);return p&&p.stock&&szl(p).includes(i.size)&&i.qty>0});save();badge(0);
-  if(!cart.length){sheet(`${xb}<h2>Shopping cart</h2><p class="mut">Your cart is empty. Choose something you like and it will appear here.</p><button class="btn wide" data-a="close">Continue shopping</button>`);return}
-  sheet(`${xb}<h2>Shopping cart</h2><div id="ci"></div><div id="tot"></div>
-  <p class="lb">1. Choose delivery area</p>
-  <label class="rad"><input type="radio" name="z" value="ctg" ${zone=="ctg"?"checked":""}> Inside Chittagong <span>${m(x.dctg)}</span></label>
-  <label class="rad"><input type="radio" name="z" value="out" ${zone=="out"?"checked":""}> Everywhere else <span>${m(x.dout)}</span></label>
-  <div class="pay"><b>2. Pay in advance with bKash</b><p class="amt" id="pa"></p><p>Send Money to <b>${esc(x.bk)}</b><button class="cp" data-a="copy">Copy</button></p><p class="mut">After paying, bKash gives you a Transaction ID. Enter it below.</p></div>
-  <p class="lb">3. Your details</p>
-  <label class="fld">Name<input class="t" id="nm" autocomplete="name"></label>
-  <label class="fld">Phone<input class="t" id="pn" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
-  <label class="fld">Full address<input class="t" id="ad" autocomplete="street-address"></label>
-  <label class="fld">bKash Transaction ID<input class="t" id="tx" autocapitalize="characters" placeholder="Example: 8N7A6D5EXZ"></label>
-  <p class="er" id="er" role="alert"></p><button class="btn wide pulse" id="cf" data-a="confirm">Confirm order</button>`);
+  if(!cart.length){sheet(`${xb}<div class="emp">${I.c}<h2>Your cart is empty</h2><p class="mut">Choose something you like and it will appear here.</p><button class="btn wide" data-a="close">Continue shopping</button></div>`);return}
+  sheet(`${xb}<h2>Checkout</h2><div class="prog" aria-hidden="true"><i id="pgb"></i></div>
+  <div class="cb"><h3><i>1</i>Your order</h3><div id="ci"></div><div id="tot"></div></div>
+  <div class="cb"><h3><i>2</i>Delivery area</h3><div class="zs"><label class="zc"><input type="radio" name="z" value="ctg" ${zone=="ctg"?"checked":""}><span>Inside Chittagong<em>${m(x.dctg)}</em></span></label><label class="zc"><input type="radio" name="z" value="out" ${zone=="out"?"checked":""}><span>Everywhere else<em>${m(x.dout)}</em></span></label></div></div>
+  <div class="cb"><h3><i>3</i>Pay in advance with bKash</h3><div class="bkc"><small>Pay now</small><p class="amt pn"></p><div class="num"><span>${esc(x.bk)}</span><button class="cp" data-a="copy">Copy</button></div></div>
+   <ol class="how"><li>Open your bKash app and choose <b>Send Money</b>.</li><li>Enter <b>${esc(x.bk)}</b> and the amount <b class="pn"></b>.</li><li>Confirm with your bKash PIN.</li><li>Copy the <b>Transaction ID</b> from the bKash message and enter it below.</li></ol></div>
+  <div class="cb"><h3><i>4</i>Your details</h3>
+   <label class="fld">Full name<input class="t" id="nm" autocomplete="name"></label>
+   <label class="fld">Phone number<input class="t" id="pn" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
+   <label class="fld">Full delivery address<textarea class="t" id="ad" autocomplete="street-address" placeholder="House, road, area, city"></textarea></label>
+   <label class="fld">Order note (optional)<input class="t" id="nt" placeholder="Anything we should know?"></label>
+   <label class="fld">bKash number you paid from<input class="t" id="pf" type="tel" placeholder="01XXXXXXXXX"></label>
+   <label class="fld">bKash Transaction ID<input class="t" id="tx" autocapitalize="characters" placeholder="Example: 8N7A6D5EXZ"></label></div>
+  <p class="er" id="er" role="alert"></p><button class="btn wide pulse" id="cf" data-a="confirm">Confirm order</button>
+  <p class="note">We confirm your order after checking your payment. Need help? <a href="https://wa.me/${esc(x.wa)}" target="_blank" rel="noopener"><b>Chat on WhatsApp</b></a></p>`);
   paint();
 }
+const prog=()=>{const f=["#nm","#pn","#ad","#pf","#tx"].filter(q=>v(q)).length,b=$("#pgb");if(b)b.style.width=f*20+"%"};
 function paint(){
-  $("#ci").innerHTML=cart.map((i,n)=>{const p=find(i.id);return `<div class="ln">${pic(p)}<div><b>${esc(p.name)}</b><br><span class="mut">Size: ${esc(i.size)}<br>${m(p.price)} each</span></div><div class="qty"><button data-q="${n}" data-d="-1" aria-label="Remove one">−</button><span>${i.qty}</span><button data-q="${n}" data-d="1" aria-label="Add one">+</button></div></div>`}).join("");
+  $("#ci").innerHTML=cart.map((i,n)=>{const p=find(i.id);return `<div class="ln">${pic(p)}<div><b>${esc(p.name)}</b><br><span class="chip">Size ${esc(i.size)}</span><br><span class="mut">${m(p.price)} each, ${m(p.price*i.qty)}</span></div><div class="qty"><button data-q="${n}" data-d="-1" aria-label="Remove one">−</button><span>${i.qty}</span><button data-q="${n}" data-d="1" aria-label="Add one">+</button></div></div>`}).join("");
   const a=tot(),d=dc(),n=payNow();
-  $("#tot").innerHTML=`<div class="tt3"><span>Subtotal</span><span>${m(a)}</span></div><div class="tt3"><span>Delivery charge</span><span>${m(d)}</span></div><div class="tt3 tt"><span>Order total</span><span>${m(a+d)}</span></div><div class="tt3"><span>Pay now with bKash</span><b>${m(n)}</b></div><div class="tt3"><span>Pay on delivery</span><span>${m(a+d-n)}</span></div>`;
-  $("#pa").textContent="Pay "+m(n)+" now";
+  $("#tot").innerHTML=`<div class="tt3"><span>Subtotal</span><span>${m(a)}</span></div><div class="tt3"><span>Delivery charge</span><span>${m(d)}</span></div><div class="tt3 tt"><span>Order total</span><span>${m(a+d)}</span></div><div class="due"><div><small>Pay now with bKash</small><b>${m(n)}</b></div><div><small>Pay on delivery</small><b>${m(a+d-n)}</b></div></div>`;
+  $$(".pn").forEach(e=>e.textContent=m(n));prog();
 }
-const msg=(o,id)=>`Hello ${s().name}, I placed an order${id?" (No. "+id+")":""}:\n\n`+o.items.map(i=>`${i.qty} x ${i.name} (size ${i.size}): ${m(i.price*i.qty)}`).join("\n")+`\n\nSubtotal: ${m(o.subtotal)}\nDelivery (${o.zone=="ctg"?"inside Chittagong":"outside Chittagong"}): ${m(o.delivery)}\nTotal: ${m(o.total)}\nPaid by bKash: ${m(o.payNow)} (Transaction ID: ${o.trx})\nTo pay on delivery: ${m(o.due)}\n\nName: ${o.name}\nPhone: ${o.phone}\nAddress: ${o.address}`;
+const msg=(o,id)=>`Hello ${s().name}, I placed an order${id?" (No. "+id+")":""}:\n\n`+o.items.map(i=>`${i.qty} x ${i.name} (size ${i.size}): ${m(i.price*i.qty)}`).join("\n")+`\n\nSubtotal: ${m(o.subtotal)}\nDelivery (${o.zone=="ctg"?"inside Chittagong":"outside Chittagong"}): ${m(o.delivery)}\nTotal: ${m(o.total)}\nPaid by bKash: ${m(o.payNow)} from ${o.payFrom} (Transaction ID: ${o.trx})\nTo pay on delivery: ${m(o.due)}\n\nName: ${o.name}\nPhone: ${o.phone}\nAddress: ${o.address}${o.note?"\nNote: "+o.note:""}`;
 async function confirmOrder(){
-  const nm=v("#nm"),ph=v("#pn"),ad=v("#ad"),tx=v("#tx").toUpperCase().replace(/\s/g,""),er=$("#er");
-  const bad=!nm?["#nm","Enter your name."]:!/^(\+?88)?01\d{9}$/.test(ph.replace(/[\s-]/g,""))?["#pn","Enter a valid phone number, like 01XXXXXXXXX."]:ad.length<10?["#ad","Enter your full delivery address."]:!/^[A-Z0-9]{8,12}$/.test(tx)?["#tx","Enter the bKash Transaction ID you received after paying (8 to 12 letters and numbers)."]:null;
+  const nm=v("#nm"),ph=v("#pn"),ad=v("#ad"),pf=v("#pf"),nt=v("#nt"),tx=v("#tx").toUpperCase().replace(/\s/g,""),er=$("#er"),bd=/^(\+?88)?01\d{9}$/,cl=z=>z.replace(/[\s-]/g,"");
+  const bad=!nm?["#nm","Enter your name."]:!bd.test(cl(ph))?["#pn","Enter a valid phone number, like 01XXXXXXXXX."]:ad.length<10?["#ad","Enter your full delivery address."]:!bd.test(cl(pf))?["#pf","Enter the bKash number you paid from."]:!/^[A-Z0-9]{8,12}$/.test(tx)?["#tx","Enter the bKash Transaction ID you received after paying (8 to 12 letters and numbers)."]:null;
   if(bad){er.textContent=bad[1];shake($(bad[0]));$(bad[0]).focus();return}
-  const a=tot(),d=dc(),n=payNow(),o={name:nm,phone:ph,address:ad,zone,delivery:d,subtotal:a,total:a+d,payNow:n,due:a+d-n,trx:tx,status:"Pending",items:cart.map(i=>{const p=find(i.id);return{id:String(p.id),name:p.name,size:i.size,qty:i.qty,price:p.price}})};
+  const a=tot(),d=dc(),n=payNow(),o={name:nm,phone:ph,address:ad,note:nt,payFrom:pf,zone,delivery:d,subtotal:a,total:a+d,payNow:n,due:a+d-n,trx:tx,status:"Pending",items:cart.map(i=>{const p=find(i.id);return{id:String(p.id),name:p.name,size:i.size,qty:i.qty,price:p.price}})};
   const b=$("#cf");b.disabled=true;b.textContent="Placing your order…";let id="";
   if(live){try{const r=await F.addDoc(F.collection(db,"orders"),{...o,ts:F.serverTimestamp()});id=r.id.slice(-6).toUpperCase()}catch(e){b.disabled=false;b.textContent="Confirm order";er.textContent="Could not place the order. Check your internet and try again.";return}}
   cart=[];save();badge(0);
-  sheet(`${xb}<div class="ok2">${I.ok}<h2>${live?"Order placed":"Almost done"}</h2>${id?`<p class="amt">Order No. ${id}</p>`:""}<p>${live?"Thank you! We will check your bKash payment and confirm your order shortly.":"Tap below to send your order to us on WhatsApp."}</p><a class="btn wide" href="https://wa.me/${esc(s().wa)}?text=${encodeURIComponent(msg(o,id))}" target="_blank" rel="noopener">Send order details on WhatsApp</a><button class="btn o wide" data-a="close">Continue shopping</button></div>`);
+  sheet(`${xb}<div class="ok2">${I.ok}<h2>${live?"Order placed":"Almost done"}</h2>${id?`<p class="amt">Order No. ${id}</p>`:""}<p>${live?"Thank you! Your order is in.":"Tap below to send your order to us on WhatsApp."}</p></div>
+  <div class="nx"><b>What happens next</b><ol><li>We check your bKash payment (ID ${esc(tx)}).</li><li>We confirm your order by WhatsApp or phone.</li><li>We deliver to your address.${o.due>0?` Please keep ${m(o.due)} ready to pay on delivery.`:""}</li></ol></div>
+  <a class="btn wide" href="https://wa.me/${esc(s().wa)}?text=${encodeURIComponent(msg(o,id))}" target="_blank" rel="noopener">Send order details on WhatsApp</a><button class="btn o wide" data-a="close">Continue shopping</button>`);
 }
 function searchUI(){sheet(`${xb}<h2>Search</h2><label class="srch">${I.s}<input id="sq" type="search" placeholder="Start typing to see products you are looking for" aria-label="Search products"></label><div class="grid" id="sr" style="grid-template-columns:1fr 1fr"></div>`);$("#sq").focus()}
 function route(){
   let h=location.hash.slice(1);if(h=="admin"&&!adm){h="home";if(authReady)setTimeout(login,50)}
-  const w=["home","shop","sizes","delivery","contact","social","returns","privacy","admin"].includes(h)?h:"home";
+  const w=["home","shop","delivery","contact","social","returns","privacy","admin"].includes(h)?h:"home";
   $$(".v").forEach(e=>e.classList.toggle("on",e.id=="v-"+w));$("#main").style.display=w=="admin"?"none":"";$("#adm").classList.toggle("on",w=="admin");
   $$(".tbar [data-v]").forEach(e=>e.classList.toggle("on",e.dataset.v==w));
   if(w=="admin")admin();window.scrollTo(0,0);setTimeout(reveal,30);
@@ -384,14 +418,14 @@ const SF=[["name","Brand name"],["sub","Text under the logo"],["title","Browser 
 const STS=["Pending","Confirmed","Shipped","Delivered","Cancelled"];
 function admin(){
   if(!adm){$("#adm").innerHTML="";return}
-  const pend=S.orders.filter(o=>o.status=="Pending").length,T=[["orders","Orders"+(pend?" ("+pend+")":"")],["products","Products"],["home","Home page"],["info","Shop info"],["chart","Size chart"]];
+  const pend=S.orders.filter(o=>o.status=="Pending").length,T=[["orders","Orders"+(pend?" ("+pend+")":"")],["products","Products"],["home","Home page"],["info","Shop info"],["chart","Default size chart"]];
   let b="";
   if(tab=="orders")b=S.orders.length?S.orders.map(o=>{const d=o.ts&&o.ts.toDate?o.ts.toDate().toLocaleString():"";return `<div class="pd" style="padding:14px"><div class="sp"><b>No. ${esc(o.id.slice(-6).toUpperCase())}</b><span class="mut">${esc(d)}</span></div>
    <label class="fld">Status<select class="t" data-c="orders" data-i="${esc(o.id)}" data-f="status">${STS.map(z=>`<option${z==o.status?" selected":""}>${z}</option>`).join("")}</select></label>
    <p style="margin-top:10px"><b>${esc(o.name)}</b>, ${esc(o.phone)}<br>${esc(o.address)}</p>
    <p>${(o.items||[]).map(i=>`${i.qty} x ${esc(i.name)} (size ${esc(i.size)}): ${m(i.price*i.qty)}`).join("<br>")}</p>
    <p>Subtotal ${m(o.subtotal)}, delivery ${m(o.delivery)} (${o.zone=="ctg"?"inside":"outside"} Chittagong)<br><b>Total ${m(o.total)}</b><br>Paid in advance: ${m(o.payNow)}, due on delivery: ${m(o.due)}</p>
-   <p>bKash Transaction ID: <b>${esc(o.trx)}</b><br><span class="mut">Check this ID in your bKash app before you confirm.</span></p>
+   <p>bKash Transaction ID: <b>${esc(o.trx)}</b>${o.payFrom?`, paid from ${esc(o.payFrom)}`:""}${o.note?`<br>Note: ${esc(o.note)}`:""}<br><span class="mut">Check this ID in your bKash app before you confirm.</span></p>
    <p style="margin-top:10px"><a class="btn sm" href="https://wa.me/${waNum(o.phone)}" target="_blank" rel="noopener">Message customer</a> <button class="btn o sm" data-delo="${esc(o.id)}">Delete order</button></p></div>`}).join(""):'<p class="mut">No orders yet. New orders appear here with a sound alert while this page is open.</p>';
   if(tab=="products")b=(S.fp.length?"":`<p class="mut">These are sample products. Add your own, or load the samples so you can edit them.</p><p><button class="btn o sm" data-a="seed">Load sample products to edit</button></p>`)+S.fp.map(p=>`<details class="pd"><summary>${esc(p.name)} <span class="mut">${m(p.price)}${p.stock?"":", out of stock"}</span></summary>
    ${fe("products",p.id,"name","Product name",p.name)}${fe("products",p.id,"cat","Category",p.cat)}${fe("products",p.id,"price","Price (৳)",p.price,"n")}${fe("products",p.id,"old","Original price before discount (৳), 0 for none",p.old,"n")}${fe("products",p.id,"sizes","Sizes, separated by commas (or Free size)",p.sizes)}${fe("products",p.id,"desc","Description",p.desc,"t")}
@@ -401,7 +435,7 @@ function admin(){
    <p><button class="btn o sm" data-del="${esc(p.id)}" style="margin:14px 0">Delete product</button></p></details>`).join("")+`<button class="btn" data-a="addp">Add product</button>`;
   if(tab=="home")b=up("settings","site","heroImg","Hero banner photo",1400)+(s().heroImg?'<p><button class="btn o sm" data-a="noHero">Remove hero photo</button></p>':"")+[1,2,3].map(n=>`<div class="pd" style="padding-bottom:14px"><p class="lb">Collection banner ${n}</p>${fe("settings","site","b"+n+"t","Title",s()["b"+n+"t"])}${fe("settings","site","b"+n+"c","Opens category",s()["b"+n+"c"])}${up("settings","site","b"+n+"i","Photo",800)}</div>`).join("")+`<p class="lb">Feed photos</p>`+(S.feed.length?S.feed.map(f=>`<div class="rw"><img src="${esc(f.src)}" alt="" style="height:60px;border-radius:2px"><button class="btn o sm" data-delf="${esc(f.id)}">Remove</button></div>`).join(""):'<p class="mut">No photos yet. Sample tiles are shown.</p>')+`<label class="fld">Add feed photo<input class="t" type="file" accept="image/*" data-up="1" data-feed="1" data-max="600"></label>`;
   if(tab=="info")b=SF.map(f=>fe("settings","site",f[0],f[1],s()[f[0]],f[2],f[3])).join("");
-  if(tab=="chart")b=`<p class="mut">First line = column titles. Then one row per line, values separated by commas.</p>`+fe("settings","site","chart","Default size chart",s().chart,"t");
+  if(tab=="chart")b=`<p class="mut">First line = column titles. Then one row per line, values separated by commas.</p>`+fe("settings","site","chart","Default size chart (used for products without their own chart)",s().chart,"t");
   $("#adm").dataset.n=S.fp.length+"-"+S.feed.length;
   $("#adm").innerHTML=`<div class="w"><div class="pg" style="max-width:none;padding:30px 0 10px"><h2>Admin panel</h2></div><div class="tabs">${T.map(t=>`<button class="pill${t[0]==tab?" on":""}" data-tab="${t[0]}">${t[1]}</button>`).join("")}</div>${b}
   <div class="bar"><span id="sv" class="mut" role="status">Changes save automatically.</span><button class="btn o sm" data-a="reset">Reset password email</button><button class="btn o sm" data-a="logout">Log out</button></div></div>`;
@@ -427,6 +461,8 @@ document.addEventListener("click",async e=>{
     case"cart":openCart();break;
     case"add":add(false);break;
     case"order":add(true);break;
+    case"qm":qn=Math.max(1,qn-1);$("#qn").textContent=qn;break;
+    case"qp":qn=Math.min(10,qn+1);$("#qn").textContent=qn;break;
     case"confirm":confirmOrder();break;
     case"search":searchUI();break;
     case"nl":{const em=v("#nle");if(!em){toast("Enter your email first");break}window.open("https://wa.me/"+s().wa+"?text="+encodeURIComponent("Hello "+s().name+", please add me to your updates. My email: "+em),"_blank","noopener");break}
@@ -449,7 +485,7 @@ document.addEventListener("change",e=>{
 document.addEventListener("input",e=>{
   const t=e.target;
   if(t.id=="sq"){const k=t.value.trim().toLowerCase();$("#sr").innerHTML=k?P().filter(p=>String(p.name).toLowerCase().includes(k)).map(card).join("")||'<p class="mut" style="grid-column:1/-1">No products match.</p>':"";reveal()}
-  else if(t.id=="tx"||t.id=="nm"||t.id=="pn"||t.id=="ad"){const e2=$("#er");if(e2)e2.textContent=""}
+  else if(["tx","nm","pn","ad","pf","nt"].includes(t.id)){const e2=$("#er");if(e2)e2.textContent="";prog()}
 });
 document.addEventListener("keydown",e=>{if(e.key=="Escape")closeAll();if(e.key=="Enter"&&e.target.id=="pw")signin()});
 addEventListener("hashchange",route);
