@@ -231,6 +231,12 @@ textarea.t{min-height:84px;resize:vertical}
 .cimg{display:block;width:100%;border-radius:4px;margin:8px 0;cursor:zoom-in}
 .agal{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.agal div{width:92px;text-align:center}.agal img{width:92px;height:116px;object-fit:cover;border-radius:3px;display:block;margin-bottom:6px}.agal .btn{padding:0 8px;width:100%}
 .lbx{position:fixed;inset:0;z-index:70;background:rgba(20,10,5,.94);display:none;place-items:center;padding:12px;cursor:zoom-out}.lbx.on{display:grid;animation:fade .3s}.lbx img{max-width:100%;max-height:100%;object-fit:contain;animation:pop .4s}
+.cpk{border:2px dashed var(--br2);border-radius:6px;padding:12px;margin-top:16px;background:var(--mint2)}
+.nt2{background:var(--mint);color:#3A2216;border-radius:4px;padding:10px 12px;margin:10px 0;font-size:13px;font-weight:500}
+.ring{position:relative;display:inline-block;margin-bottom:6px}.ring::before,.ring::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--ok);animation:ring 1.6s .6s infinite}.ring::after{animation-delay:1.2s}
+.ty{font:500 34px/1.1 var(--serif);color:var(--ac);animation:up .8s .5s both}.ty2{animation:up .8s .8s both}
+.cfx{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}.cfx i{position:absolute;top:-20px;border-radius:2px;opacity:0;animation:fall linear forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(110vh) rotate(720deg)}}
 @media(hover:hover){.card:hover{transform:translateY(-6px)}.card:hover .im img{transform:scale(1.08)}.fcat:hover,.ft:hover{transform:translateY(-6px)}}
 @media(min-width:720px){body{padding-bottom:0}.tbar{display:none}.fab{display:grid}.grid{grid-template-columns:repeat(4,1fr);gap:34px 18px}.hero{min-height:580px}.hero h1{font-size:68px}.bns{grid-template-columns:repeat(3,1fr)}.bn{min-height:300px}.fcs{justify-content:center}.fcat{flex:0 0 190px}.ft{flex-basis:230px}#toast{bottom:24px}.bar{bottom:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1}#splash{display:none}}
@@ -264,7 +270,7 @@ let S={site:{...DEF.site},fp:[],feed:[],orders:[]},seeded=false,loaded=false,liv
 const ST={n:{c:"All",s:8},b:{c:"All",s:8},s:{c:"All",s:12}};
 try{cart=JSON.parse(localStorage.getItem("ihysno-cart")||"[]")}catch(e){}
 if(!Array.isArray(cart))cart=[];
-const s=()=>S.site,P=()=>seeded||S.fp.length?[...S.fp].sort((a,b)=>(b.ts||0)-(a.ts||0)):[...DEF.products].reverse();
+const s=()=>S.site,P=()=>seeded||S.fp.length?[...S.fp].filter(p=>!p.hide).sort((a,b)=>(b.ts||0)-(a.ts||0)):[...DEF.products].reverse();
 const find=id=>P().find(x=>x.id==id);
 const szl=p=>{const a=String(p.sizes||"").split(",").map(x=>x.trim()).filter(Boolean);return a.length?a:["Free size"]};
 const TN=["#BFE8D3","#E3CDB5","#A9D9C0","#D9C3A8","#CDEFE0","#C9A98B"];
@@ -276,7 +282,7 @@ const reveal=()=>$$(".rv:not(.in)").forEach(e=>io?io.observe(e):e.classList.add(
 const shake=el=>{if(!el)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")};
 const tbl=t=>{const r=String(t||"").split("\n").map(x=>x.split(",").map(c=>c.trim())).filter(x=>x.join(""));if(r.length<2)return"";return `<table><tr>${r[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${r.slice(1).map(x=>`<tr>${x.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`};
 const pimgs=p=>Array.isArray(p.imgs)&&p.imgs.length?p.imgs:(p.img?[p.img]:[]);
-const chartOf=p=>{const own=(p.chartImg?`<img class="cimg" src="${esc(p.chartImg)}" alt="Size chart" data-a="zoom"><p class="mut" style="font-size:12px">Tap the picture to zoom.</p>`:"")+tbl(p.chart);return own||tbl(s().chart)};
+const chartOf=p=>{const own=(p.chartImg?`<img class="cimg" src="${esc(p.chartImg)}" alt="Size chart" data-a="zoom"><p class="mut" style="font-size:12px">Tap the picture to zoom.</p>`:"")+tbl(p.chart);return own};
 let gi=0;
 const gal=p=>{const a=pimgs(p);gi=0;if(!a.length)return pic(p,"big");return `<div class="im big gm" id="gm" style="background:#F4EEE8"><img id="gmi" src="${esc(a[0])}" alt="${esc(p.name)}" data-a="zoom">${p.stock?"":'<span class="tag">Out of stock</span>'}</div>${a.length>1?`<div class="th">${a.map((u,i)=>`<button class="tn${i?"":" on"}" data-gi="${i}" aria-label="Photo ${i+1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>`:""}`};
 function showG(i){const a=pimgs(cur),im=$("#gmi");if(!im||a.length<2)return;gi=(i+a.length)%a.length;im.style.opacity=0;setTimeout(()=>{im.src=a[gi];im.style.opacity=1},150);$$(".tn").forEach((e,k)=>e.classList.toggle("on",k==gi))}
@@ -390,9 +396,17 @@ async function confirmOrder(){
   const b=$("#cf");b.disabled=true;b.textContent="Placing your order…";let id="";
   if(live){try{const r=await F.addDoc(F.collection(db,"orders"),{...o,ts:F.serverTimestamp()});id=r.id.slice(-6).toUpperCase()}catch(e){b.disabled=false;b.textContent="Confirm order";er.textContent="Could not place the order. Check your internet and try again.";return}}
   cart=[];save();badge(0);
-  sheet(`${xb}<div class="ok2">${I.ok}<h2>${live?"Order placed":"Almost done"}</h2>${id?`<p class="amt">Order No. ${id}</p>`:""}<p>${live?"Thank you! Your order is in.":"Tap below to send your order to us on WhatsApp."}</p></div>
+  const fn=esc(nm.split(" ")[0]);
+  sheet(`${xb}<div class="ok2"><div class="ring">${I.ok}</div><h2 class="ty">${live?`Thank you, ${fn}!`:`Almost done, ${fn}!`}</h2><p class="ty2">${live?"Your order has been placed successfully.":"Tap the button below to send your order to us on WhatsApp."}</p>${id?`<p class="amt ty2">Order No. ${id}</p>`:""}</div>
   <div class="nx"><b>What happens next</b><ol><li>We check your bKash payment (ID ${esc(tx)}).</li><li>We confirm your order by WhatsApp or phone.</li><li>We deliver to your address.${o.due>0?` Please keep ${m(o.due)} ready to pay on delivery.`:""}</li></ol></div>
   <a class="btn wide" href="https://wa.me/${esc(s().wa)}?text=${encodeURIComponent(msg(o,id))}" target="_blank" rel="noopener">Send order details on WhatsApp</a><button class="btn o wide" data-a="close">Continue shopping</button>`);
+  if(live)confetti();
+}
+function confetti(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=document.createElement("div");c.className="cfx";const cols=["#A8E0C5","#8B5E3C","#C9A27A","#5C3A24","#7FCBA8","#E3CDB5"];
+  for(let i=0;i<44;i++){const e=document.createElement("i");e.style.cssText=`left:${Math.random()*100}%;background:${cols[i%6]};animation-delay:${Math.random()*.8}s;animation-duration:${2.4+Math.random()*1.6}s;width:${6+Math.random()*6}px;height:${10+Math.random()*8}px`;c.appendChild(e)}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),5200);
 }
 function searchUI(){sheet(`${xb}<h2>Search</h2><label class="srch">${I.s}<input id="sq" type="search" placeholder="Start typing to see products you are looking for" aria-label="Search products"></label><div class="grid" id="sr" style="grid-template-columns:1fr 1fr"></div>`);$("#sq").focus()}
 function route(){
@@ -447,10 +461,11 @@ const fe=(c,i,k,label,val,type,opts)=>{const a=`data-c="${c}" data-i="${i}" data
 const up=(c,i,k,label,max)=>`<label class="fld">${label}<input class="t" type="file" accept="image/*" data-up="1" data-c="${c}" data-i="${i}" data-f="${k}" data-max="${max||900}"></label>`;
 const SF=[["name","Brand name"],["sub","Text under the logo"],["title","Browser tab title"],["announce","Scrolling top bar text"],["hero1","Hero headline"],["hero2","Hero text","t"],["feedTitle","Feed heading"],["feedText","Feed text"],["brandTitle","Brand section heading"],["brandText","Brand section text","t"],["followText","Follow us text"],["wa","WhatsApp number with country code (880…)"],["phone","Call number"],["email","Contact email (optional)"],["addr","Shop address (optional)"],["bk","bKash number"],["ig","Instagram link"],["fb","Facebook link"],["tt","TikTok link"],["dctg","Delivery charge inside Chittagong (৳)","n"],["dout","Delivery charge elsewhere (৳)","n"],["payMode","Advance payment","sel",[["cod","Delivery charge in advance, product price on delivery"],["full","Full order total in advance"]]],["returns","Return and exchange policy","t"],["privacy","Privacy policy","t"]];
 const STS=["Pending","Confirmed","Shipped","Delivered","Cancelled"];
-function admin(){const op=new Set($$("#adm details[open]").map(e=>e.dataset.k)),y=window.scrollY;admin0();$$("#adm details").forEach(e=>{if(op.has(e.dataset.k))e.open=true});window.scrollTo(0,y)}
+let newOpen="";
+function admin(){const op=new Set($$("#adm details[open]").map(e=>e.dataset.k)),y=window.scrollY;if(newOpen)op.add(newOpen);admin0();$$("#adm details").forEach(e=>{if(op.has(e.dataset.k))e.open=true});const e=newOpen&&$(`#adm details[data-k="${newOpen}"]`);if(e){e.scrollIntoView({behavior:"smooth",block:"start"});newOpen=""}else window.scrollTo(0,y)}
 function admin0(){
   if(!adm){$("#adm").innerHTML="";return}
-  const pend=S.orders.filter(o=>o.status=="Pending").length,T=[["orders","Orders"+(pend?" ("+pend+")":"")],["products","Products"],["home","Home page"],["info","Shop info"],["chart","Default size chart"]];
+  const pend=S.orders.filter(o=>o.status=="Pending").length,T=[["orders","Orders"+(pend?" ("+pend+")":"")],["products","Products"],["home","Home page"],["info","Shop info"]];
   let b="";
   if(tab=="orders")b=S.orders.length?S.orders.map(o=>{const d=o.ts&&o.ts.toDate?o.ts.toDate().toLocaleString():"";return `<div class="pd" style="padding:14px"><div class="sp"><b>No. ${esc(o.id.slice(-6).toUpperCase())}</b><span class="mut">${esc(d)}</span></div>
    <label class="fld">Status<select class="t" data-c="orders" data-i="${esc(o.id)}" data-f="status">${STS.map(z=>`<option${z==o.status?" selected":""}>${z}</option>`).join("")}</select></label>
@@ -459,13 +474,13 @@ function admin0(){
    <p>Subtotal ${m(o.subtotal)}, delivery ${m(o.delivery)} (${o.zone=="ctg"?"inside":"outside"} Chittagong)<br><b>Total ${m(o.total)}</b><br>Paid in advance: ${m(o.payNow)}, due on delivery: ${m(o.due)}</p>
    <p>bKash Transaction ID: <b>${esc(o.trx)}</b>${o.payFrom?`, paid from ${esc(o.payFrom)}`:""}${o.note?`<br>Note: ${esc(o.note)}`:""}<br><span class="mut">Check this ID in your bKash app before you confirm.</span></p>
    <p style="margin-top:10px"><a class="btn sm" href="https://wa.me/${waNum(o.phone)}" target="_blank" rel="noopener">Message customer</a> <button class="btn o sm" data-delo="${esc(o.id)}">Delete order</button></p></div>`}).join(""):'<p class="mut">No orders yet. New orders appear here with a sound alert while this page is open.</p>';
-  if(tab=="products")b=(S.fp.length?"":`<p class="mut">These are sample products. Add your own, or load the samples so you can edit them.</p><p><button class="btn o sm" data-a="seed">Load sample products to edit</button></p>`)+S.fp.map(p=>`<details class="pd" data-k="${esc(p.id)}"><summary>${esc(p.name)} <span class="mut">${m(p.price)}${p.stock?"":", out of stock"}</span></summary>
+  if(tab=="products")b=(S.fp.length?"":`<p class="mut">These are sample products. Add your own, or load the samples so you can edit them.</p><p><button class="btn o sm" data-a="seed">Load sample products to edit</button></p>`)+S.fp.map(p=>`<details class="pd" data-k="${esc(p.id)}"><summary>${esc(p.name)} <span class="mut">${m(p.price)}${p.stock?"":", out of stock"}${p.hide?", hidden":""}</span></summary>
+   ${p.hide?'<p class="nt2">This product is hidden from customers. Fill in the details, add photos and the size chart picture, then tick “Visible in shop” at the bottom.</p>':""}
    ${fe("products",p.id,"name","Product name",p.name)}${fe("products",p.id,"cat","Category",p.cat)}${fe("products",p.id,"price","Price (৳)",p.price,"n")}${fe("products",p.id,"old","Original price before discount (৳), 0 for none",p.old,"n")}${fe("products",p.id,"sizes","Sizes, separated by commas (or Free size)",p.sizes)}${fe("products",p.id,"desc","Description",p.desc,"t")}
-   ${fe("products",p.id,"chart","Size chart as text (optional). First line = column titles, then one row per line, values separated by commas.",p.chart,"t")}
-   <label class="chk"><input type="checkbox" data-c="products" data-i="${esc(p.id)}" data-f="stock" ${p.stock?"checked":""}> In stock</label><label class="chk"><input type="checkbox" data-c="products" data-i="${esc(p.id)}" data-f="best" ${p.best?"checked":""}> Show in Best Selling</label>
    <p class="lb">Product photos (up to 4)</p><div class="agal">${pimgs(p).map((u,i)=>`<div><img src="${esc(u)}" alt=""><button class="btn o sm" data-rmi="${esc(p.id)}:${i}">Remove</button></div>`).join("")||'<p class="mut">No photos yet.</p>'}</div>
    ${pimgs(p).length<4?`<label class="fld">Add photos (you can select several)<input class="t" type="file" accept="image/*" multiple data-gal="${esc(p.id)}"></label><label class="fld">Or add a photo link<input class="t" data-gl="${esc(p.id)}" placeholder="https://..."></label>`:'<p class="mut">4 photos added (maximum).</p>'}
-   <p class="lb">Size chart picture</p>${p.chartImg?`<img class="cimg" src="${esc(p.chartImg)}" alt=""><p><button class="btn o sm" data-rmc="${esc(p.id)}">Remove chart picture</button></p>`:'<p class="mut">No chart picture yet.</p>'}<label class="fld">${p.chartImg?"Replace":"Add"} size chart picture<input class="t" type="file" accept="image/*" data-cimg="${esc(p.id)}"></label>
+   <div class="cpk"><p class="lb" style="margin-top:0">Size chart picture</p><p class="mut">Add a photo of this product’s size chart. Customers see it inside the product details.</p>${p.chartImg?`<img class="cimg" src="${esc(p.chartImg)}" alt=""><p><button class="btn o sm" data-rmc="${esc(p.id)}">Remove chart picture</button></p>`:'<p class="mut"><b>No chart picture yet.</b></p>'}<label class="fld">${p.chartImg?"Replace":"Add"} size chart picture<input class="t" type="file" accept="image/*" data-cimg="${esc(p.id)}"></label></div>
+   <label class="chk"><input type="checkbox" data-c="products" data-i="${esc(p.id)}" data-f="stock" ${p.stock?"checked":""}> In stock</label><label class="chk"><input type="checkbox" data-c="products" data-i="${esc(p.id)}" data-f="best" ${p.best?"checked":""}> Show in Best Selling</label><label class="chk"><input type="checkbox" data-c="products" data-i="${esc(p.id)}" data-f="hide" data-inv="1" ${p.hide?"":"checked"}> Visible in shop</label>
    <p><button class="btn o sm" data-del="${esc(p.id)}" style="margin:14px 0">Delete product</button></p></details>`).join("")+`<button class="btn" data-a="addp">Add product</button>`;
   if(tab=="home")b=up("settings","site","heroImg","Hero banner photo",1400)+(s().heroImg?'<p><button class="btn o sm" data-a="noHero">Remove hero photo</button></p>':"")+[1,2,3].map(n=>`<div class="pd" style="padding-bottom:14px"><p class="lb">Collection banner ${n}</p>${fe("settings","site","b"+n+"t","Title",s()["b"+n+"t"])}${fe("settings","site","b"+n+"c","Opens category",s()["b"+n+"c"])}${up("settings","site","b"+n+"i","Photo",800)}</div>`).join("")+`<p class="lb">Feed photos</p>`+(S.feed.length?S.feed.map(f=>`<div class="rw"><img src="${esc(f.src)}" alt="" style="height:60px;border-radius:2px"><button class="btn o sm" data-delf="${esc(f.id)}">Remove</button></div>`).join(""):'<p class="mut">No photos yet. Sample tiles are shown.</p>')+`<label class="fld">Add feed photo<input class="t" type="file" accept="image/*" data-up="1" data-feed="1" data-max="600"></label>`;
   if(tab=="info")b=SF.map(f=>fe("settings","site",f[0],f[1],s()[f[0]],f[2],f[3])).join("");
@@ -510,7 +525,7 @@ document.addEventListener("click",async e=>{
     case"signin":signin();break;
     case"logout":try{await A.signOut(au)}catch(x){}location.hash="home";break;
     case"reset":try{await A.sendPasswordResetEmail(au,ADMIN_EMAIL);toast("Password reset email sent to "+ADMIN_EMAIL)}catch(x){toast("Could not send the email.")}break;
-    case"addp":{const id="p"+Date.now();put("products",id,{name:"New product",cat:cats()[0]||"Abaya",price:0,old:0,best:false,stock:true,sizes:"S,M,L,XL",chart:"",chartImg:"",imgs:[],img:"",desc:"",ts:Date.now()});break}
+    case"addp":{const id="p"+Date.now();newOpen=id;await put("products",id,{name:"New product",cat:S.fp.length?S.fp[0].cat:"Abaya",price:0,old:0,best:false,stock:true,hide:true,sizes:"S,M,L,XL",chart:"",chartImg:"",imgs:[],img:"",desc:"",ts:Date.now()});admin();break}
     case"seed":await Promise.all(DEF.products.map(({id,...r})=>put("products","p"+id,r)));break;
     case"noHero":put("settings","site",{heroImg:""});break;
   }
@@ -522,7 +537,7 @@ document.addEventListener("change",e=>{
   else if(d.cimg){if(t.files[0])setChart(d.cimg,t.files[0]);t.value=""}
   else if(d.gl){addLink(d.gl,t.value.trim());t.value=""}
   else if(d.up)upload(t);
-  else if(d.f){const val=t.type=="checkbox"?t.checked:d.n?Number(t.value)||0:t.value;put(d.c,d.i,{[d.f]:val})}
+  else if(d.f){const val=t.type=="checkbox"?(d.inv?!t.checked:t.checked):d.n?Number(t.value)||0:t.value;put(d.c,d.i,{[d.f]:val}).then(()=>{if(d.f=="hide")admin()})}
 });
 document.addEventListener("input",e=>{
   const t=e.target;
